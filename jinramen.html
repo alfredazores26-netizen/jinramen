@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Virtual Jin Ramen 🍜</title>
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Comic Sans MS", cursive, sans-serif;
+    background: linear-gradient(135deg, #fff6eb, #ffe2cc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 28px;
+    padding: 22px;
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(255, 160, 90, 0.25);
+    border: 4px solid #ffb36b;
+    max-height: 92vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  h1 {
+    color: #ff7a1a;
+    margin: 6px 0 8px;
+    font-size: 24px;
+  }
+
+  p {
+    color: #ff944d;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .section {
+    margin-top: 18px;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .options button {
+    background: #ff9b4d;
+    border: none;
+    border-radius: 22px;
+    padding: 12px 16px;
+    margin: 6px;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+    font-size: 14px;
+    min-width: 120px;
+    touch-action: manipulation;
+  }
+
+  .options button:active {
+    transform: scale(0.95);
+  }
+
+  .bowl {
+    margin-top: 18px;
+    background: #fff8f2;
+    border-radius: 18px;
+    padding: 14px;
+    border: 2px dashed #ffb36b;
+    font-size: 14px;
+    color: #ff7a1a;
+    min-height: 80px;
+  }
+
+  /* Gentle bowl shake */
+  @keyframes shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(1deg); }
+    50% { transform: rotate(-1deg); }
+    75% { transform: rotate(1deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  .shake {
+    animation: shake 0.4s ease;
+  }
+
+  .final-btn {
+    margin-top: 18px;
+    background: #ff7a1a;
+    color: white;
+    border: none;
+    border-radius: 26px;
+    padding: 14px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    width: 100%;
+    touch-action: manipulation;
+  }
+
+  .final-btn:active {
+    transform: scale(0.97);
+  }
+
+  #loveMsg {
+    display: none;
+    margin-top: 14px;
+    color: #ff6a00;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 360px) {
+    h1 {
+      font-size: 22px;
+    }
+
+    .options button {
+      min-width: 100%;
+    }
+  }
+</style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>🍜 Virtual Jin Ramen 🍜</h1>
+    <p>
+      since i can’t cook jin ramen for you right now   
+      let’s make your comfort ramen together virtually YAYYY!! ♡
+    </p>
+
+    <div class="section">
+      <strong>🔥 Choose flavor</strong>
+      <div class="options">
+        <button onclick="addItem('Jin Mild 🍜')">Mild</button>
+        <button onclick="addItem('Jin Spicy 🔥')">Spicy</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <strong>🥬 Add toppings</strong>
+      <div class="options">
+        <button onclick="addItem('Soft egg 🥚')">Egg</button>
+        <button onclick="addItem('Green onions 🌱')">Green onions</button>
+        <button onclick="addItem('Extra noodles 🍜')">More noodles</button>
+        <button onclick="addItem('Cheese slice 🧀')">Cheese</button>
+      </div>
+    </div>
+
+    <div class="bowl" id="bowl">
+      Your jin ramen bowl is empty… 🥺
+    </div>
+
+    <button class="final-btn" onclick="finishBowl()">Serve 🍽️</button>
+
+    <div id="loveMsg">
+      <p>
+        doneee!! 🥹🍜  
+        warm jin ramen comin right up!
+      </p>
+      <p>
+        lhadee's jin ramen is soso guddd♡
+      </p>
+    </div>
+  </div>
+
+<script>
+  const bowl = document.getElementById("bowl");
+  let items = [];
+
+  function addItem(text) {
+    items.push(text);
+    bowl.innerHTML = items.join("<br>");
+  }
+
+  function finishBowl() {
+    if (items.length === 0) {
+      bowl.innerHTML = "you gotta add something first 😭🍜";
+      return;
+    }
+
+    bowl.classList.remove("shake");
+    void bowl.offsetWidth;
+    bowl.classList.add("shake");
+
+    bowl.innerHTML =
+      "🍜 Your Jin Ramen is ready…<br>warm, comforting, and made with love 💛";
+
+    document.getElementById("loveMsg").style.display = "block";
+    document.getElementById("loveMsg").scrollIntoView({ behavior: "smooth" });
+  }
+</script>
+</body>
+</html>
